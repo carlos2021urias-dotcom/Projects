@@ -292,3 +292,25 @@ window.addEventListener("resize", ajustar);
 dibujarFiltros();
 dibujarTodo();
 ajustar();
+
+function exportarProgreso() {
+  var datos = JSON.stringify({ guardados: guardados, aprendidos: aprendidos });
+  var blob = new Blob([datos], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "survrest-progreso.json";
+  a.click();
+}
+
+function importarProgreso(archivo) {
+  var lector = new FileReader();
+  lector.onload = function () {
+    try {
+      var d = JSON.parse(lector.result);
+      if (d.guardados) { guardados = d.guardados; escribir("sr-guardados", guardados); }
+      if (d.aprendidos) { aprendidos = d.aprendidos; escribir("sr-aprendidos", aprendidos); }
+      dibujarTodo();
+    } catch (e) {}
+  };
+  lector.readAsText(archivo);
+}
