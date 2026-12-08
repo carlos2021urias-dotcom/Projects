@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SurvRest · Biblioteca de campo 2045</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="mesa-trabajo">
+
+  <header class="encabezado-top">
+    <div class="marca-principal">
+      <div class="marco-logo">
+        <img class="logo" src="logo.png" alt="Logo de SurvRest: brújula con una carpa">
+      </div>
+      <div>
+        <p class="etiqueta">Archivo sin red · Año 2045</p>
+        <h1>SurvRest</h1>
+      </div>
+    </div>
+    <div class="controles-top">
+      <div class="progreso-compacto">
+        <div class="progreso-fila">
+          <span id="progTxt"></span>
+          <span id="progPct"></span>
+        </div>
+        <div class="pista"><div id="progBar"></div></div>
+      </div>
+      <button id="tema" class="btn-tema">Modo noche</button>
+    </div>
+  </header>
+
+  <section class="barra-controles" aria-label="Búsqueda y filtros">
+    <input id="buscador" type="search" placeholder="Buscar en los libros: hervir, fuego, refugio, ortiga..." aria-label="Buscar">
+    <div class="fila-filtros">
+      <div id="filtros" class="chips"></div>
+      <span id="cuenta"></span>
+    </div>
+  </section>
+
+  <section class="biblioteca-wrap" aria-label="Capítulos disponibles">
+    <div class="cabecera-seccion">
+      <p class="subtitulo-seccion">Selecciona un capítulo para abrir su libro</p>
+    </div>
+    <div id="estanteria" class="grid-libros"></div>
+  </section>
+
+  <main id="escenario-libro" class="escenario-libro" aria-live="polite"></main>
+
+  <footer>Guía educativa. Ante duda sobre una planta, un animal o una herida grave: no arriesgues, busca a alguien con más experiencia.</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
