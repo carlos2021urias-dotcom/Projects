@@ -11,9 +11,7 @@
 
   <header class="encabezado-top">
     <div class="marca-principal">
-      <div class="marco-logo">
-        <img class="logo" src="logo.png" alt="Logo de SurvRest: brújula con una carpa">
-      </div>
+      <div class="marco-logo"><img class="logo" src="logo.png" alt="Logo de SurvRest: brújula con una carpa"></div>
       <div>
         <p class="etiqueta">Archivo sin red · Año 2045</p>
         <h1>SurvRest</h1>
@@ -21,10 +19,7 @@
     </div>
     <div class="controles-top">
       <div class="progreso-compacto">
-        <div class="progreso-fila">
-          <span id="progTxt"></span>
-          <span id="progPct"></span>
-        </div>
+        <div class="progreso-fila"><span id="progTxt"></span><span id="progPct"></span></div>
         <div class="pista"><div id="progBar"></div></div>
       </div>
       <button id="tema" class="btn-tema">Modo noche</button>
@@ -39,18 +34,24 @@
     </div>
   </section>
 
-  <section class="biblioteca-wrap" aria-label="Capítulos disponibles">
-    <div class="cabecera-seccion">
-      <p class="subtitulo-seccion">Selecciona un capítulo para abrir su libro</p>
+  <section class="vitrina" aria-label="Mesa con los siete libros del manual">
+    <div id="caja" class="caja">
+      <div id="escena" class="escena">
+        <div class="mesa"></div>
+        <div class="luz"></div>
+        <div id="estanteria" class="libros"></div>
+        <div class="penumbra"></div>
+        <div class="lampara"><i class="cable"></i><i class="pantalla"></i><i class="bombilla"></i></div>
+        <div id="lectura" class="lectura" hidden></div>
+      </div>
     </div>
-    <div id="estanteria" class="grid-libros"></div>
   </section>
-
-  <main id="escenario-libro" class="escenario-libro" aria-live="polite"></main>
 
   <footer>Guía educativa. Ante duda sobre una planta, un animal o una herida grave: no arriesgues, busca a alguien con más experiencia.</footer>
 </div>
 
+<script src="datos.js"></script>
+<script src="dibujos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
