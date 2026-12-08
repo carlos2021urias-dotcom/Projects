@@ -1,6 +1,3 @@
-// SurvRest: siete libros sobre una mesa, bajo una lámpara. Al elegir uno se abre
-// y las páginas se voltean. Contenido: datos.js · dibujos: dibujos.js · estilos: estilos.css
-
 var abierto = null, pos = 0, ocupado = false, filtro = "todos", busqueda = "";
 var guardados = leer("sr-guardados"), aprendidos = leer("sr-aprendidos");
 
@@ -11,7 +8,7 @@ var buscadorEl = $("buscador"), filtrosEl = $("filtros");
 var NIVELES = { "Esencial": "e", "Básico": "b", "Avanzado": "a" };
 var FILTROS = [["todos", "Todas"], ["Esencial", "Esencial"], ["Básico", "Básico"], ["Avanzado", "Avanzado"],
                ["guardados", "Marcadas"], ["pendientes", "Por practicar"]];
-var GIROS = [-4, 3, -2, 4, -3, 2, -5];   // leve giro de cada libro sobre la mesa
+var GIROS = [-4, 3, -2, 4, -3, 2, -5];   
 
 function leer(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
 function escribir(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -19,7 +16,7 @@ function limpiar(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt
 function dos(n) { return (n < 10 ? "0" : "") + n; }
 function movil() { return window.innerWidth < 820; }
 
-// ---------- Modo día / noche ----------
+
 var tema = null;
 try { tema = localStorage.getItem("sr-tema"); } catch (e) {}
 if (!tema) tema = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -34,7 +31,7 @@ $("tema").onclick = function () {
 };
 aplicarTema();
 
-// ---------- Datos filtrados: una lista con todas las páginas del manual ----------
+
 function pasa(s, f, k) {
   if (filtro === "guardados" && !guardados[k]) return false;
   if (filtro === "pendientes" && aprendidos[k]) return false;
@@ -54,7 +51,6 @@ function lista() {
   return l;
 }
 
-// ---------- La mesa: 7 libros en círculo ----------
 function centro(i) {
   var a = (-90 + 360 / 7 * (i + .5)) * Math.PI / 180;
   return { x: 640 + 520 * Math.cos(a), y: 500 + 250 * Math.sin(a) };
@@ -78,7 +74,7 @@ function dibujarMesa(l) {
   $("cuenta").textContent = l.length + (l.length === 1 ? " página encontrada" : " páginas encontradas");
 }
 
-// ---------- Páginas del libro abierto ----------
+
 function etiqueta(tipo, on) {
   if (tipo === "g") return on ? "Página marcada" : "Marcar página";
   return on ? "Practicado" : "Lo practiqué";
@@ -141,8 +137,8 @@ function dibujarLectura(modo) {
     (modo === "abrir" ? "<div class='tapa'><div class='tf'>" + cubierta(e.s, e.si) + "</div><div class='tb'></div></div>" : "") + "</div>";
 }
 
-// ---------- Abrir, cerrar y voltear páginas ----------
-function vuelo(i) {            // de dónde sale (y a dónde vuelve) el libro
+
+function vuelo(i) {           
   var c = centro(i);
   return { dx: c.x - 640 - 88, dy: (c.y - 112) - 470 };
 }
@@ -194,12 +190,12 @@ function ir(np) {
   hoja.className = "hoja " + (sig ? "sig" : "ant");
   hoja.innerHTML = "<div class='hf'>" + htmlDer(sig ? viejo : nuevo) + "</div><div class='hb'></div>";
   libro.appendChild(hoja);
-  der.innerHTML = htmlDer(sig ? nuevo : viejo);   // lo que queda debajo de la hoja
+  der.innerHTML = htmlDer(sig ? nuevo : viejo);  
 
   pos = np;
   $("pagIzq").innerHTML = htmlIzq(l, nuevo);
   $("barraNav").innerHTML = htmlNav(l);
-  if (cambia) {                                    // cambio de capítulo: cambia el color del libro
+  if (cambia) {                                  
     abierto = nuevo.si;
     libro.style.setProperty("--c", nuevo.s.color);
     libro.style.setProperty("--co", nuevo.s.colorOscuro);
@@ -213,7 +209,6 @@ function ir(np) {
   }, 950);
 }
 
-// ---------- Filtros, progreso y eventos ----------
 function dibujarFiltros() {
   filtrosEl.innerHTML = "";
   FILTROS.forEach(function (p) {

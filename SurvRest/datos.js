@@ -1,11 +1,3 @@
-// CONTENIDO DEL MANUAL
-// Para agregar algo, copia un bloque y edítalo:
-//   n = nombre de la sección, i = introducción
-//   it = lista de fichas. Cada ficha tiene:
-//     t = título, l = nivel (Esencial, Básico, Avanzado),
-//     d = dibujos por paso (ver dibujos.js, opcional)
-//     s = pasos, w = aviso de peligro (opcional)
-
 var SECCIONES = [
 {id:"agua",n:"Agua",color:"#154c6b",colorOscuro:"#0a2536",i:"Sin agua morirás antes que sin comida. Toda agua de origen desconocido se trata, aunque se vea clara.",it:[
 {t:"Hervir (el método más seguro)",l:"Esencial",s:["Si está turbia, déjala reposar y pásala por una tela doble.","Llévala a ebullición fuerte y mantenla 1 minuto (3 minutos si estás a más de 2000 m).","Déjala enfriar tapada. Guárdala en un recipiente limpio."]},

@@ -1,9 +1,8 @@
-/* ===== SurvRest: mesa con siete libros bajo una lámpara ===== */
 :root {
   --mesa: #231f1b; --superficie: #fbf7ed; --suave: #f1e8d2; --tinta: #241d14; --azul: #16384d;
   --sello: #0b6280; --on: #fff; --lapiz: #695c44; --rojo: #962d18; --borde: rgba(45,34,16,.16);
   --sombra: 0 8px 24px rgba(0,0,0,.14); --base: #fff;
-  /* Papel arrugado (textura generada). Más arrugas: sube surfaceScale='3'. */
+  
   --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .013' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff3d4' surfaceScale='3'%3E%3CfeDistantLight azimuth='50' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --maquina: "Courier New", Courier, monospace;
@@ -18,7 +17,7 @@ body { margin: 0; padding: 28px 16px 52px; background: var(--mesa); color: var(-
 button { font: inherit; cursor: pointer; }
 .mesa-trabajo { max-width: 1280px; margin: 0 auto; }
 
-/* Encabezado y controles */
+
 .encabezado-top, .barra-controles { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; box-shadow: var(--sombra); }
 .encabezado-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 26px; }
 .marca-principal { display: flex; align-items: center; gap: 18px; }
@@ -44,7 +43,6 @@ input:focus { outline: none; border-bottom-color: var(--sello); }
 .chips button.activo { background: var(--sello); border-color: var(--sello); color: var(--on); font-weight: 700; }
 #cuenta { font: 12px var(--maquina); color: var(--lapiz); }
 
-/* ---------- La mesa, la lámpara y la luz ---------- */
 .vitrina { margin-top: 18px; border-radius: 14px; background: #0a0807; overflow: hidden; }
 .caja { width: 100%; overflow: hidden; }
 .escena { position: relative; width: 1280px; height: 820px; margin: 0 auto; transform-origin: top left; }
@@ -65,7 +63,6 @@ input:focus { outline: none; border-bottom-color: var(--sello); }
   box-shadow: 0 0 60px 34px rgba(255,214,130,.65); animation: parpadeo 6s infinite; }
 @keyframes parpadeo { 0%, 100% { opacity: 1; } 47% { opacity: .94; } 50% { opacity: .84; } 53% { opacity: .96; } }
 
-/* ---------- Libros cerrados ---------- */
 .libros { position: absolute; inset: 0; z-index: 3; }
 .libro { position: absolute; left: calc(var(--x) - 90px); top: calc(var(--y) - 225px); width: 180px; height: 225px; padding: 0; border: 0;
   background: none; font-size: 10.6px; transform: rotate(var(--r)); transition: transform .3s, opacity .5s; }
@@ -85,7 +82,6 @@ input:focus { outline: none; border-bottom-color: var(--sello); }
 .libro.fuera { visibility: hidden; }
 .escena.leyendo .libro { opacity: .2; pointer-events: none; }
 
-/* ---------- Libro abierto ---------- */
 .lectura { position: absolute; left: 200px; top: 190px; width: 880px; height: 560px; z-index: 7; filter: drop-shadow(0 26px 28px rgba(0,0,0,.6)); }
 .lectura[hidden] { display: none; }
 .lectura.vuela { animation: vuelo 1.4s cubic-bezier(.3,.7,.3,1) both; }
@@ -106,7 +102,6 @@ input:focus { outline: none; border-bottom-color: var(--sello); }
 .abriendo .barra-nav { animation: fundir .4s 1.2s both; }
 @keyframes fundir { from { opacity: 0; } }
 
-/* Tapa que se abre al elegir el libro */
 .tapa { position: absolute; left: 50%; right: 0; top: 0; bottom: 0; z-index: 9; transform-origin: left center; animation: tapa .85s .55s cubic-bezier(.5,.1,.3,1) both; }
 @keyframes tapa { 0% { transform: perspective(2400px) rotateY(0); z-index: 9; } 49% { z-index: 9; } 50% { z-index: 1; } 100% { transform: perspective(2400px) rotateY(-180deg); z-index: 1; } }
 .tf, .tb { position: absolute; inset: 0; }
@@ -115,7 +110,6 @@ input:focus { outline: none; border-bottom-color: var(--sello); }
 @keyframes cara1 { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes cara2 { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
 
-/* Hoja que se voltea al pasar de página o de capítulo */
 .hoja { position: absolute; top: 12px; bottom: 56px; left: 50%; width: calc(50% - 12px); z-index: 8; transform-origin: left center; pointer-events: none; animation: voltea .9s cubic-bezier(.45,.05,.3,1) both; }
 .hoja.ant, .hoja.ant .hf, .hoja.ant .hb { animation-direction: reverse; }
 .hf, .hb { position: absolute; inset: 0; overflow: hidden; }
@@ -130,7 +124,6 @@ input:focus { outline: none; border-bottom-color: var(--sello); }
 .barra-nav button:hover:not(:disabled) { background: rgba(0,0,0,.5); }
 .barra-nav button:disabled { opacity: .35; cursor: default; }
 
-/* Contenido de las páginas */
 .emb2 { width: 74px; height: 62px; fill: none; stroke: var(--azul); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .kick { margin: 10px 0 2px; font: 12px var(--maquina); letter-spacing: .14em; text-transform: uppercase; color: var(--lapiz); }
 .izq h2 { margin: 0 0 6px; font: 700 32px/1.1 var(--serif); color: var(--azul); }
@@ -158,7 +151,6 @@ figcaption { font: 11px var(--maquina); color: var(--lapiz); text-align: right; 
 .acc.on { color: var(--sello); font-weight: 700; }
 footer { margin-top: 28px; padding: 16px 6px 24px; border-top: 1px solid var(--borde); font-size: 13px; color: var(--lapiz); }
 
-/* ---------- Pantallas angostas: sin mesa, libros en cuadrícula y páginas apiladas ---------- */
 @media (max-width: 819px) {
   .escena { width: auto; height: auto; padding: 20px 12px; background: radial-gradient(ellipse at 50% 0, rgba(255,214,140,.28), transparent 65%); }
   .mesa, .luz, .penumbra, .lampara, .lomo, .tapa, .hoja { display: none; }
