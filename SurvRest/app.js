@@ -1,6 +1,3 @@
-// SurvRest: diario con índice, buscador, filtros, páginas marcadas, progreso y modo noche.
-// Contenido en datos.js (SECCIONES) y dibujos en dibujos.js (DIBUJOS).
-
 var seccionActual = "todo", filtro = "todos", busqueda = "";
 var guardados = leer("sr-guardados"), aprendidos = leer("sr-aprendidos");
 
@@ -16,7 +13,6 @@ function escribir(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 function limpiar(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function dos(n) { return (n < 10 ? "0" : "") + n; }
 
-// ---------- Modo día / noche ----------
 var tema = null;
 try { tema = localStorage.getItem("sr-tema"); } catch (e) {}
 if (!tema) tema = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -31,7 +27,7 @@ $("tema").onclick = function () {
 };
 aplicarTema();
 
-// ---------- Índice y filtros ----------
+
 function dibujarChips(cont, lista, actual, alElegir) {
   cont.innerHTML = "";
   lista.forEach(function (p) {
@@ -49,7 +45,7 @@ function dibujarBarra() {
   dibujarChips(filtros, FILTROS, filtro, function (v) { filtro = v; dibujarBarra(); dibujarContenido(); });
 }
 
-// ---------- Entradas ----------
+
 function pasa(s, f, k) {
   if (filtro === "guardados" && !guardados[k]) return false;
   if (filtro === "pendientes" && aprendidos[k]) return false;
@@ -102,7 +98,7 @@ function dibujarContenido() {
   $("cuenta").textContent = total + (total === 1 ? " entrada" : " entradas");
 }
 
-// ---------- Progreso ----------
+
 function actualizarProgreso() {
   var total = 0, hechas = 0;
   SECCIONES.forEach(function (s) {
@@ -114,7 +110,7 @@ function actualizarProgreso() {
   $("progBar").style.width = pct + "%";
 }
 
-// ---------- Eventos ----------
+
 contenido.onclick = function (e) {
   var b = e.target.closest("button[data-a]");
   if (!b) return;
