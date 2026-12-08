@@ -1,5 +1,3 @@
-// Lógica de SurvRest: menú, buscador y dibujo de las fichas.
-// El contenido vive en datos.js (variable SECCIONES).
 
 var seccionActual = "todo";
 var busqueda = "";
@@ -8,12 +6,12 @@ var menu = document.getElementById("menu");
 var contenido = document.getElementById("contenido");
 var buscador = document.getElementById("buscador");
 
-// Evita que el texto se interprete como HTML
+
 function limpiar(texto) {
   return texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Botones de sección (Todo, Agua, Fuego, ...)
+
 function dibujarMenu() {
   menu.innerHTML = "";
   var opciones = [{ id: "todo", n: "Todo" }].concat(SECCIONES);
@@ -31,14 +29,14 @@ function dibujarMenu() {
   });
 }
 
-// ¿La ficha coincide con lo que escribió la persona?
+
 function coincide(seccion, ficha) {
   if (!busqueda) return true;
   var texto = seccion.n + " " + ficha.t + " " + ficha.s.join(" ") + " " + (ficha.w || "");
   return texto.toLowerCase().indexOf(busqueda) > -1;
 }
 
-// Dibuja las secciones y sus fichas
+
 function dibujarContenido() {
   var html = "";
 

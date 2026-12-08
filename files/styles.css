@@ -1,18 +1,18 @@
-/* ---------- Colores (paleta del logo) ---------- */
+
 :root {
   --fondo: #eef3f5;
   --tarjeta: #ffffff;
   --texto: #162228;
   --suave: #52636b;
-  --color: #0d6e8a;      /* turquesa de la carpa */
-  --titulo: #0b3447;     /* azul de la brújula */
+  --color: #0d6e8a;      
+  --titulo: #0b3447;     
   --sobre-titulo: #ffffff;
   --borde: #c9d8df;
   --aviso-fondo: #fbeae6;
   --aviso-texto: #7f1d13;
 }
 
-/* Modo oscuro automático */
+
 @media (prefers-color-scheme: dark) {
   :root {
     --fondo: #091922;
@@ -28,7 +28,7 @@
   }
 }
 
-/* ---------- Base ---------- */
+
 * { box-sizing: border-box; }
 
 body {
@@ -45,7 +45,7 @@ header, main, footer, .barra {
   padding-right: 18px;
 }
 
-/* ---------- Cabecera ---------- */
+
 header { padding-top: 28px; }
 
 .marca { display: flex; align-items: center; gap: 16px; }
@@ -102,7 +102,7 @@ h1 {
   .regla { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ---------- Buscador y menú ---------- */
+
 .barra {
   position: sticky;
   top: 0;
@@ -145,7 +145,7 @@ nav button.activo {
   border-color: var(--titulo);
 }
 
-/* ---------- Contenido ---------- */
+
 main { padding-top: 6px; padding-bottom: 40px; }
 
 h2 {
@@ -211,7 +211,7 @@ li::before {
   color: var(--color);
 }
 
-/* Avisos de peligro */
+
 .aviso {
   background: var(--aviso-fondo);
   color: var(--aviso-texto);
