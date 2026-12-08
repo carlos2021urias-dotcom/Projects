@@ -685,3 +685,5 @@ footer {
     gap: 12px;
   }
 }
+
+:root[data-theme="dark"] .chips button.activo { color: #06161f; }
